@@ -1,0 +1,8 @@
+{
+  "raw_rows": 3201,
+  "release_year_century_fixed": 22,
+  "zero_gross_set_null": 66,
+  "numeric_title_cast_to_text": 9,
+  "dropped_missing_title": 1,
+  "loaded_rows": 3200
+}
