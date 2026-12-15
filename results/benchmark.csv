@@ -1,0 +1,6 @@
+query,rows,no_index_ms,indexed_ms,speedup_x,plan_no_index,plan_indexed
+genre + year range,320000,32.734,1.36,24.1,SCAN movie,SEARCH movie USING COVERING INDEX idx_movie_genre_year (genre_id=? AND release_year>? AND release_year<?)
+by director,320000,26.844,0.094,285.9,SCAN movie,SEARCH movie USING COVERING INDEX idx_movie_director (director_id=?)
+imdb >= 8.5,320000,28.429,0.104,272.5,SCAN movie,SEARCH movie USING COVERING INDEX idx_movie_imdb (imdb_rating>?)
+single year,320000,20.037,0.695,28.8,SCAN movie,SEARCH movie USING COVERING INDEX idx_movie_year (release_year=?)
+title LIKE '%star%' (index cannot help),320000,35.374,33.526,1.1,SCAN movie,SCAN movie
